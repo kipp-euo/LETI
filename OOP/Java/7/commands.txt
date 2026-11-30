@@ -1,0 +1,4 @@
+mvn dependency:copy-dependencies -DoutputDirectory=lib
+javadoc -encoding UTF-8 -docencoding UTF-8 -charset UTF-8 -author -version -classpath "lib/*" -d doc7 src/edu/java/lab7/PostWorker.java
+
+javac -encoding UTF-8 -cp "lib/*" -d bin $(find src -name '*.java') && java -cp "bin:lib/*" edu.java.lab7.PostWorker

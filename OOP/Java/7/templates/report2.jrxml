@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template 2 (HTML): blue banner, striped two-line "cards" instead of a table -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="report2" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="9"
+           pdfFontName="DejaVu Sans" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+    <style name="Bold" style="Base" isBold="true"/>
+    <style name="Zebra" style="Base" mode="Opaque" backcolor="#FFFFFF">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT}.intValue() % 2 == 0]]></conditionExpression>
+            <style backcolor="#E8F0FA"/>
+        </conditionalStyle>
+    </style>
+    <queryString language="xPath">
+        <![CDATA[/subscriptions/subscription]]>
+    </queryString>
+    <field name="id" class="java.lang.String">
+        <fieldDescription><![CDATA[@id]]></fieldDescription>
+    </field>
+    <field name="client" class="java.lang.String">
+        <fieldDescription><![CDATA[@client]]></fieldDescription>
+    </field>
+    <field name="address" class="java.lang.String">
+        <fieldDescription><![CDATA[@address]]></fieldDescription>
+    </field>
+    <field name="publication" class="java.lang.String">
+        <fieldDescription><![CDATA[@publication]]></fieldDescription>
+    </field>
+    <field name="postman" class="java.lang.String">
+        <fieldDescription><![CDATA[@postman]]></fieldDescription>
+    </field>
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#1F5F99" forecolor="#FFFFFF"
+                               x="0" y="0" width="555" height="50"/>
+                <box leftPadding="12"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="20"/>
+                </textElement>
+                <text><![CDATA[Работник почты]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#1F5F99" forecolor="#FFFFFF"
+                               x="300" y="0" width="255" height="50"/>
+                <box rightPadding="12"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <text><![CDATA[Подписки клиентов]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#555555" x="0" y="54" width="555" height="14"/>
+                <textElement verticalAlignment="Middle"/>
+                <text><![CDATA[ID — ФИО клиента — издание; ниже: адрес доставки и почтальон]]></text>
+            </staticText>
+        </band>
+    </title>
+    <detail>
+        <band height="44">
+            <frame>
+                <reportElement style="Zebra" mode="Opaque" x="0" y="0" width="555" height="44"/>
+                <textField>
+                    <reportElement style="Bold" forecolor="#1F5F99" x="0" y="0" width="60" height="44"/>
+                    <textElement textAlignment="Center" verticalAlignment="Middle">
+                        <font size="14"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="StretchHeight">
+                    <reportElement style="Bold" x="65" y="4" width="240" height="18"/>
+                    <textElement verticalAlignment="Middle"/>
+                    <textFieldExpression><![CDATA[$F{client}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="StretchHeight">
+                    <reportElement x="310" y="4" width="240" height="18"/>
+                    <textElement verticalAlignment="Middle"/>
+                    <textFieldExpression><![CDATA[$F{publication}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="StretchHeight">
+                    <reportElement forecolor="#555555" x="65" y="24" width="240" height="16"/>
+                    <textElement verticalAlignment="Middle"/>
+                    <textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="StretchHeight">
+                    <reportElement forecolor="#555555" x="310" y="24" width="240" height="16"/>
+                    <textElement verticalAlignment="Middle"/>
+                    <textFieldExpression><![CDATA["Почтальон: " + $F{postman}]]></textFieldExpression>
+                </textField>
+            </frame>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="22">
+            <textField pattern="dd.MM.yyyy HH:mm">
+                <reportElement x="0" y="4" width="200" height="16"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="355" y="4" width="200" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Страница " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+    <summary>
+        <band height="30">
+            <textField>
+                <reportElement style="Bold" x="0" y="8" width="555" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Итого записей: " + $V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

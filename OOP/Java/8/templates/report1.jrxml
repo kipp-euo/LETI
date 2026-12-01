@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template 1 (PDF): classic table with borders, header row and total in summary -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="report1" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="9"
+           pdfFontName="DejaVu Sans" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+    <style name="Bold" style="Base" isBold="true"/>
+    <queryString language="xPath">
+        <![CDATA[/subscriptions/subscription]]>
+    </queryString>
+    <field name="id" class="java.lang.String">
+        <fieldDescription><![CDATA[@id]]></fieldDescription>
+    </field>
+    <field name="client" class="java.lang.String">
+        <fieldDescription><![CDATA[@client]]></fieldDescription>
+    </field>
+    <field name="address" class="java.lang.String">
+        <fieldDescription><![CDATA[@address]]></fieldDescription>
+    </field>
+    <field name="publication" class="java.lang.String">
+        <fieldDescription><![CDATA[@publication]]></fieldDescription>
+    </field>
+    <field name="postman" class="java.lang.String">
+        <fieldDescription><![CDATA[@postman]]></fieldDescription>
+    </field>
+    <title>
+        <band height="60">
+            <staticText>
+                <reportElement style="Bold" x="0" y="5" width="555" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18"/>
+                </textElement>
+                <text><![CDATA[Список подписок клиентов]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="35" width="555" height="18"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Отчет по лабораторной работе № 8, приложение «Работник почты»]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#D9D9D9" x="0" y="0" width="50" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#D9D9D9" x="50" y="0" width="120" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[ФИО клиента]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#D9D9D9" x="170" y="0" width="160" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Адрес доставки]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#D9D9D9" x="330" y="0" width="125" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Издание]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Bold" mode="Opaque" backcolor="#D9D9D9" x="455" y="0" width="100" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Почтальон]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="24">
+            <textField textAdjust="StretchHeight">
+                <reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="50" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement stretchType="RelativeToTallestObject" x="50" y="0" width="120" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{client}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement stretchType="RelativeToTallestObject" x="170" y="0" width="160" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement stretchType="RelativeToTallestObject" x="330" y="0" width="125" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{publication}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement stretchType="RelativeToTallestObject" x="455" y="0" width="100" height="24"/>
+                <box padding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{postman}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="22">
+            <textField pattern="dd.MM.yyyy HH:mm">
+                <reportElement x="0" y="4" width="200" height="16"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="355" y="4" width="200" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Стр. " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+    <summary>
+        <band height="30">
+            <textField>
+                <reportElement style="Bold" x="0" y="8" width="555" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Всего подписок: " + $V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"edu.java.lab8"},{"l":"edu.java.lab8.exception"},{"l":"edu.java.lab8.model"},{"l":"edu.java.lab8.report"},{"l":"edu.java.lab8.threads"},{"l":"edu.java.lab8.ui"},{"l":"edu.java.lab8.xml"}];updateSearchResults();

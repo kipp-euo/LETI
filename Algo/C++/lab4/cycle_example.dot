@@ -1,0 +1,17 @@
+graph BFS_Forest {
+    graph [rankdir=TB, overlap=false, splines=true];
+    node [shape=circle, style=filled, color="#334155", fontname="Arial"];
+    edge [fontname="Arial"];
+
+    0 [label="0\nd=0, comp=0", fillcolor="#DBEAFE", shape=doublecircle];
+    1 [label="1\nd=1, comp=0", fillcolor="#DBEAFE"];
+    2 [label="2\nd=1, comp=0", fillcolor="#DBEAFE"];
+    3 [label="3\nd=2, comp=0", fillcolor="#DBEAFE"];
+    4 [label="4\nd=3, comp=0", fillcolor="#DBEAFE"];
+
+    0 -- 1 [color="#2563EB", penwidth=3, style=solid];
+    0 -- 2 [color="#2563EB", penwidth=3, style=solid];
+    1 -- 2 [color="#A8B0BB", penwidth=1, style=dashed];
+    2 -- 3 [color="#2563EB", penwidth=3, style=solid];
+    3 -- 4 [color="#2563EB", penwidth=3, style=solid];
+}

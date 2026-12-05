@@ -62,31 +62,35 @@ private:
   // A[0] - есть ли корень; затем для каждой существующей вершины в порядке
   // обхода в ширину идут два значения: есть ли левый и есть ли правый потомок.
   // Если значения закончились раньше, недостающие считаются нулями.
-  Node *build_from_array(const std::vector<int> &a) {
-    if (a.empty() || a[0] == 0) {
+  Node *build_from_values(const std::vector<int> &values) {
+    if (values.empty()) {
       return nullptr;
     }
 
-    size_t pos = 1;
-    auto take = [&]() { return pos < a.size() ? a[pos++] : 0; };
-
+    size_t val_idx = 0;
+    
+    // Создаем корень из первого элемента
+    Node *new_root = new Node(values[val_idx++]);
     num++;
-    Node *new_root = new Node(0);
+    
     std::queue<Node *> q;
     q.push(new_root);
 
-    while (!q.empty()) {
+    while (!q.empty() && val_idx < values.size()) {
       Node *curr = q.front();
       q.pop();
 
-      if (take()) {
+      // Добавляем левого потомка, если есть данные
+      if (val_idx < values.size()) {
+        curr->left = new Node(values[val_idx++]);
         num++;
-        curr->left = new Node(0);
         q.push(curr->left);
       }
-      if (take()) {
+
+      // Добавляем правого потомка, если есть данные
+      if (val_idx < values.size()) {
+        curr->right = new Node(values[val_idx++]);
         num++;
-        curr->right = new Node(0);
         q.push(curr->right);
       }
     }
@@ -143,7 +147,7 @@ public:
     num = 0;
     max_data_width = 1;
 
-    root = build_from_array(a);
+    root = build_from_values(a);
     int counter = 0;
     make_symmetric_marking(root, counter);
     return true;
@@ -191,22 +195,21 @@ public:
               << countTargetNodes << "\n";
   }
 
-  // Выдача дерева на экран
+  // Выдача дерева на экран снизу вверх с удлиненными ветками из связей
   void print_tree() const {
     if (!exist()) {
       std::cout << "Tree is empty.\n";
       return;
     }
 
-    // Разворачиваем дерево по уровням как полное бинарное (с nullptr на
-    // месте пустых)
-    std::vector<std::vector<const Node *>> levels;
-    levels.push_back(std::vector<const Node *>{root});
+    // Разворачиваем дерево по уровням как полное бинарное (с nullptr на месте пустых)
+    std::vector<std::vector<const Node*>> levels;
+    levels.push_back(std::vector<const Node*>{root});
 
     while (true) {
-      std::vector<const Node *> next;
+      std::vector<const Node*> next;
       bool has_children = false;
-      for (const Node *n : levels.back()) {
+      for (const Node* n : levels.back()) {
         next.push_back(n ? n->left : nullptr);
         next.push_back(n ? n->right : nullptr);
         if (n && (n->left || n->right)) {
@@ -219,35 +222,148 @@ public:
       levels.push_back(std::move(next));
     }
 
-    const size_t cell = max_data_width + 1;
     const size_t depth = levels.size();
+    const size_t cell = max_data_width + 6; // Увеличиваем ячейку для запаса под длинные ветки
 
-    std::vector<std::string> lines = {};
+    std::vector<std::string> lines;
 
     for (size_t i = 0; i < depth; i++) {
-      const size_t slot = cell << (depth - 1 - i);
+      const size_t slot = cell * (1ULL << (depth - 1 - i));
       std::string line;
 
-      for (const Node *n : levels[i]) {
-        const std::string s = n ? std::to_string(n->data) : "";
-        const char dot_left = n && n->left ? '`' : ' ';
-        const char dot_right = n && n->right ? '`' : ' ';
+      for (const Node* n : levels[i]) {
+        std::string s = n ? std::to_string(n->data) : "";
 
-        const size_t left_pad = (slot - s.length()) / 4;
-        line += std::string(left_pad, ' ');
-        line += std::string(left_pad, dot_left);
-        line += s;
-        line += std::string(slot - s.length() - left_pad, dot_right);
-        line += std::string(slot - s.length() - left_pad, ' ');
+        size_t total_pad = (slot > s.length()) ? slot - s.length() : 0;
+        size_t left_pad = total_pad / 2;
+        size_t right_pad = total_pad - left_pad;
+
+        // Формируем красивую длинную ветку слева, если есть левый потомок
+        std::string left_part = "";
+        if (n && n->left) {
+          size_t branch_len = left_pad > 3 ? left_pad - 2 : left_pad;
+          if (branch_len == 0) branch_len = 1;
+          left_part = std::string(branch_len, '`');
+          left_part = std::string(left_pad > left_part.length() ? left_pad - left_part.length() : 0, ' ') + left_part;
+        } else {
+          left_part = std::string(left_pad, ' ');
+        }
+
+        // Формируем длинную ветку справа, если есть правый потомок
+        std::string right_part = "";
+        if (n && n->right) {
+          size_t branch_len = right_pad > 3 ? right_pad - 2 : right_pad;
+          if (branch_len == 0) branch_len = 1;
+          right_part = std::string(branch_len, '`');
+          right_part = right_part + std::string(right_pad > right_part.length() ? right_pad - right_part.length() : 0, ' ');
+        } else {
+          right_part = std::string(right_pad, ' ');
+        }
+
+        line += left_part + s + right_part;
       }
 
-      // line.erase(line.find_last_not_of('.') + 1);
       lines.push_back(line);
     }
+
+    // Переворачиваем порядок строк для вывода снизу вверх
     std::reverse(lines.begin(), lines.end());
-    for (const auto &line : lines) {
-      std::cout << line << '\n';
+
+    for (const auto& line : lines) {
+      std::string trimmed = line;
+      trimmed.erase(trimmed.find_last_not_of(' ') + 1);
+      std::cout << trimmed << '\n';
     }
+  }
+
+  bool make_tree_from_vector(const std::vector<int> &values) {
+    if (values.empty()) return false;
+
+    delete root;
+    root = nullptr;
+    num = 0;
+    max_data_width = 1;
+
+    root = build_from_values(values);
+
+    // ВАЖНО: Если вы хотите, чтобы метки после построения 
+    // перезаписались симметричной разметкой (как требует ЛЭТИ), оставьте эту строку.
+    // Если хотите сохранить оригинальные числа из вашего набора как data, закомментируйте make_symmetric_marking.
+    
+    int counter = 0;
+    make_symmetric_marking(root, counter); 
+
+    return true;
+  }
+
+  // Построение дерева из случайно сгенерированного массива по маске (0 и 1) с клавиатуры
+    bool make_tree_from_random_source_with_mask(size_t n, std::istream &in = std::cin) {
+        if (n == 0) return false;
+
+        // 1. Программа сама генерирует случайный массив чисел (например, от 1 до 99)
+        std::vector<int> source_values(n);
+        std::cout << "Сгенерированный программой набор из " << n << " чисел:\n[ ";
+        for (size_t i = 0; i < n; i++) {
+            source_values[i] = rand() % 90 + 10; // случайные двузначные числа
+            std::cout << source_values[i] << " ";
+        }
+        std::cout << "]\n\n";
+
+        // 2. Пользователь вводит маску (0 или 1) для каждого элемента
+        std::cout << "Введите " << n << " признаков (0 — исключить, 1 — включить в дерево) через пробел:\n> ";
+        std::vector<int> mask(n);
+        for (size_t i = 0; i < n; i++) {
+            if (!(in >> mask[i]) || (mask[i] != 0 && mask[i] != 1)) {
+                std::cout << "Ошибка: ожидалось число 0 или 1.\n";
+                return false;
+            }
+        }
+
+        // 3. Отбираем элементы, для которых введена единица
+        std::vector<int> filtered_values;
+        for (size_t i = 0; i < n; i++) {
+            if (mask[i] == 1) {
+                filtered_values.push_back(source_values[i]);
+            }
+        }
+
+        if (filtered_values.empty()) {
+            std::cout << "Внимание: не выбрано ни одного элемента (все нули).\n";
+            return false;
+        }
+
+        // 4. Очищаем старое дерево и строим новое по методу BFS из отфильтрованных данных
+        delete root;
+        root = nullptr;
+        num = 0;
+        max_data_width = 1;
+
+        root = build_from_values(filtered_values);
+        
+        //int counter = 0;
+        //make_symmetric_marking(root, counter); // Симметричная разметка по варианту 7
+        return true;
+    }
+
+    // Рекурсивная функция для обратного обхода (Post-order)
+  void post_order_rec(const Node* node) const {
+      if (!node) {
+          return;
+      }
+      post_order_rec(node->left);   // 1. Левое поддерево
+      post_order_rec(node->right);  // 2. Правое поддерево
+      std::cout << node->data << " "; // 3. Корень
+  }
+
+  // Публичный метод для запуска обратного обхода
+  void post_order() const {
+      if (!root) {
+          std::cout << "Tree is empty.\n";
+          return;
+      }
+      std::cout << "Post-order traversal (Обратный обход): ";
+      post_order_rec(root);
+      std::cout << "\n";
   }
 };
 

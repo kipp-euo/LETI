@@ -1,4 +1,4 @@
-g++ main.cpp \
+g++ main2.cpp \
 	-std=c++11 \
 	-Werror -Wall -Wextra \
-	-o main.exe
+	-o main2.exe

@@ -1,0 +1,38 @@
+graph BFS_Forest {
+    graph [rankdir=TB, overlap=false, splines=true];
+    node [shape=circle, style=filled, color="#334155", fontname="Arial"];
+    edge [fontname="Arial"];
+
+    0 [label="0\nd=0, comp=0", fillcolor="#DBEAFE", shape=doublecircle];
+    1 [label="1\nd=2, comp=0", fillcolor="#DBEAFE"];
+    2 [label="2\nd=2, comp=0", fillcolor="#DBEAFE"];
+    3 [label="3\nd=1, comp=0", fillcolor="#DBEAFE"];
+    4 [label="4\nd=1, comp=0", fillcolor="#DBEAFE"];
+    5 [label="5\nd=1, comp=0", fillcolor="#DBEAFE"];
+    6 [label="6\nd=1, comp=0", fillcolor="#DBEAFE"];
+    7 [label="7\nd=2, comp=0", fillcolor="#DBEAFE"];
+    8 [label="8\nd=2, comp=0", fillcolor="#DBEAFE"];
+    9 [label="9\nd=1, comp=0", fillcolor="#DBEAFE"];
+
+    0 -- 3 [color="#2563EB", penwidth=3, style=solid];
+    0 -- 4 [color="#2563EB", penwidth=3, style=solid];
+    0 -- 5 [color="#2563EB", penwidth=3, style=solid];
+    0 -- 6 [color="#2563EB", penwidth=3, style=solid];
+    0 -- 9 [color="#2563EB", penwidth=3, style=solid];
+    1 -- 2 [color="#A8B0BB", penwidth=1, style=dashed];
+    1 -- 6 [color="#2563EB", penwidth=3, style=solid];
+    1 -- 9 [color="#A8B0BB", penwidth=1, style=dashed];
+    2 -- 3 [color="#2563EB", penwidth=3, style=solid];
+    2 -- 4 [color="#A8B0BB", penwidth=1, style=dashed];
+    2 -- 5 [color="#A8B0BB", penwidth=1, style=dashed];
+    2 -- 6 [color="#A8B0BB", penwidth=1, style=dashed];
+    2 -- 8 [color="#A8B0BB", penwidth=1, style=dashed];
+    3 -- 4 [color="#A8B0BB", penwidth=1, style=dashed];
+    3 -- 7 [color="#2563EB", penwidth=3, style=solid];
+    4 -- 7 [color="#A8B0BB", penwidth=1, style=dashed];
+    4 -- 9 [color="#A8B0BB", penwidth=1, style=dashed];
+    5 -- 6 [color="#A8B0BB", penwidth=1, style=dashed];
+    5 -- 7 [color="#A8B0BB", penwidth=1, style=dashed];
+    6 -- 7 [color="#A8B0BB", penwidth=1, style=dashed];
+    6 -- 8 [color="#2563EB", penwidth=3, style=solid];
+}

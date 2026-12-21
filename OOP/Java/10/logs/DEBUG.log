@@ -1,0 +1,43 @@
+13:13:33,983  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:46 - Запуск этапа
+13:13:33,983  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:46 - Запуск этапа
+13:13:33,983  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:46 - Запуск этапа
+13:13:34,002 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - запущен
+13:13:34,003 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - жду XML-файл для отчета
+13:13:34,002 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - запущен
+13:13:34,002 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - запущен
+13:13:34,004 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - читаю файл default.xml
+13:13:34,004 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - жду загрузки данных
+13:13:34,561 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - данные показаны в таблице, строк: 5
+13:13:34,562 DEBUG [Поток 1 (загрузка)] PipelineMonitor PipelineMonitor:advanceTo:31 - LOADING -> EDITING
+13:13:34,563  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:50 - Этап завершён
+13:13:34,563 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - данные загружены, жду конца редактирования
+13:13:34,563 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - завершен
+13:13:34,563 DEBUG [Поток 2 (редактирование)] PipelineMonitor PipelineMonitor:confirmEditing:58 - Правки подтверждены
+13:13:34,564 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - записываю report_data.xml
+13:13:34,662 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - XML-файл для отчета готов
+13:13:34,662 DEBUG [Поток 2 (редактирование)] PipelineMonitor PipelineMonitor:advanceTo:31 - EDITING -> BUILDING
+13:13:34,662  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:50 - Этап завершён
+13:13:34,662 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - строю HTML-отчет
+13:13:34,662 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - завершен
+13:13:38,013 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - отчет готов: reports/report.html
+13:13:38,014 DEBUG [Поток 3 (отчет)] PipelineMonitor PipelineMonitor:advanceTo:31 - BUILDING -> DONE
+13:13:38,014  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:50 - Этап завершён
+13:13:38,014 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - завершен
+13:13:38,016  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:46 - Запуск этапа
+13:13:38,016 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - запущен
+13:13:38,016  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:46 - Запуск этапа
+13:13:38,016  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:46 - Запуск этапа
+13:13:38,017 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - запущен
+13:13:38,017 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - жду XML-файл для отчета
+13:13:38,016 DEBUG [Поток 1 (загрузка)] LoadThread PipelineThread:say:87 - читаю файл missing.xml
+13:13:38,016 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - запущен
+13:13:38,018 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - жду загрузки данных
+13:13:38,023  WARN [Поток 1 (загрузка)] LoadThread PipelineThread:run:56 - Ошибка загрузки
+edu.java.lab10.exception.StageFailedException: Не удалось прочитать файл:
+/home/kipp/Documents/LETI/Programming/OOP/Java/10/missing.xml (No such file or directory)
+	at edu.java.lab10.threads.LoadThread.work(LoadThread.java:34)
+	at edu.java.lab10.threads.PipelineThread.run(PipelineThread.java:49)
+13:13:38,026  WARN [Поток 3 (отчет)] ReportThread PipelineThread:run:53 - Отмена после ошибки другого потока
+13:13:38,026 DEBUG [Поток 3 (отчет)] ReportThread PipelineThread:say:87 - остановлен: другой поток завершился с ошибкой
+13:13:38,026  WARN [Поток 2 (редактирование)] EditThread PipelineThread:run:53 - Отмена после ошибки другого потока
+13:13:38,027 DEBUG [Поток 2 (редактирование)] EditThread PipelineThread:say:87 - остановлен: другой поток завершился с ошибкой

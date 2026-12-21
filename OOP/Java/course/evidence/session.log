@@ -1,0 +1,58 @@
+Dec 21, 2026 1:32:28 PM edu.java.post.Audit info
+INFO: Запуск приложения
+Dec 21, 2026 1:32:28 PM edu.java.post.Audit info
+INFO: Добавление carriers №6
+Dec 21, 2026 1:32:28 PM edu.java.post.Audit info
+INFO: Добавление clients №1
+Dec 21, 2026 1:32:28 PM edu.java.post.Audit info
+INFO: Добавление publications №9
+Dec 21, 2026 1:32:28 PM edu.java.post.Audit info
+INFO: Добавление carriers №7
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление clients №2
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление publications №10
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление clients №3
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление publications №11
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление carriers №8
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление clients №4
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление publications №12
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление clients №5
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление publications №13
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №14
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №15
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №16
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №17
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №18
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №19
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Добавление subscriptions №20
+Dec 21, 2026 1:32:29 PM edu.java.post.Audit info
+INFO: Загрузка XML завершена
+Dec 21, 2026 1:32:30 PM edu.java.post.Audit info
+INFO: Просмотр отчёта, раздел 4
+Dec 21, 2026 1:32:30 PM edu.java.post.Audit info
+INFO: Просмотр отчёта, раздел 5
+Dec 21, 2026 1:32:31 PM edu.java.post.Audit info
+INFO: Просмотр отчёта, раздел 6
+Dec 21, 2026 1:32:31 PM edu.java.post.Audit info
+INFO: Экспорт PDF, экземпляров 8
+Dec 21, 2026 1:32:31 PM edu.java.post.Audit info
+INFO: Экспорт HTML, экземпляров 8
+Dec 21, 2026 1:32:32 PM edu.java.post.Audit info
+INFO: Экспорт JSON, экземпляров 8
+Dec 21, 2026 1:32:32 PM edu.java.post.Audit info
+INFO: Экспорт CSV, экземпляров 8

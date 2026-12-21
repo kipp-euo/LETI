@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+hide circle
+entity clients {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR
+  address : VARCHAR
+}
+entity publications {
+  * id : INT <<PK>>
+  --
+  title : VARCHAR
+  kind : VARCHAR
+}
+entity carriers {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR
+  district : VARCHAR
+}
+entity subscriptions {
+  * id : INT <<PK>>
+  --
+  client : INT <<FK>>
+  publication : INT <<FK>>
+  carrier : INT <<FK>>
+  copies : INT
+  --
+  UNIQUE(client, publication)
+  CHECK(copies > 0)
+}
+clients "1" -- "0..*" subscriptions
+publications "1" -- "0..*" subscriptions
+carriers "1" -- "0..*" subscriptions
+@enduml

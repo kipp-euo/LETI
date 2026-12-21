@@ -1,0 +1,56 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide circle
+class PostWorker {
+  - db : Registry
+  - dirty : boolean
+  ~ navigate(int)
+  - edit(Entry)
+  - report()
+}
+class Card {
+  - id : int
+  ~ value() : Entry
+}
+class XmlStore {
+  + {static} read(Path) : Registry
+  + {static} write(Path, Registry)
+}
+class Registry {
+  - tables : Map
+  + put(Entry)
+  + remove(int)
+  + get(int, Class) : T
+  + all(Class) : List
+}
+class Reports {
+  - db : Database
+  + subscribers(Publication) : Report
+  + stock() : Report
+  + delivery() : Report
+}
+class TableDao {
+  ~ get(int) : T
+  ~ save(Entry)
+  ~ delete(int)
+}
+class Database {
+  - connection : Connection
+  ~ query(...) : List
+  ~ update(...)
+  + close()
+}
+PostWorker ..> Card
+PostWorker --> Registry
+PostWorker ..> XmlStore
+XmlStore ..> Registry
+Registry ..> Reports
+Registry "1" *-- "4" TableDao
+Registry *-- Database
+TableDao --> Database
+Reports --> Database
+@enduml

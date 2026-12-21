@@ -1,0 +1,32 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+autonumber
+actor Оператор
+participant PostWorker
+participant Card
+participant Registry
+participant XmlStore
+Оператор -> PostWorker : Добавить
+PostWorker -> Card : new Card(db, type, null)
+Card -> Registry : all(Client), all(Publication), all(Carrier)
+Registry --> Card : справочники
+Оператор -> Card : Выбор записей и количества
+PostWorker -> Card : value()
+Card --> PostWorker : Subscription
+PostWorker -> Registry : put(item)
+alt дубликат
+Registry --> PostWorker : DataException
+PostWorker --> Оператор : исправить данные в той же форме
+else корректная запись
+Registry -> TableDao : save(item)
+TableDao --> Registry : строка записана
+Registry --> PostWorker : готово
+PostWorker -> PostWorker : navigate(tab)
+Оператор -> PostWorker : Сохранить как…
+PostWorker -> XmlStore : write(file, db)
+XmlStore --> PostWorker : файл записан
+PostWorker --> Оператор : путь в строке состояния
+end
+@enduml

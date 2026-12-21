@@ -1,0 +1,26 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+!pragma layout smetana
+skinparam componentStyle rectangle
+component "Интерфейс оператора\nPostWorker · Workspace\nRecordsTable · Card" as ui #DDEBFA
+component "Реестр и правила\nRegistry · Entry" as model #DBF1EA
+component "Обмен файлами\nXmlStore" as xml
+component "Таблицы\nTableDao<T>" as dao
+component "Справки и маршруты\nReports" as reports
+component "Экспорт\nExporter · PdfExporter" as export
+database "H2 в памяти\nDatabase / JDBC" as data
+artifact "XML" as file
+artifact "PDF · HTML\nJSON · CSV" as docs
+ui --> model
+ui --> xml
+ui --> export
+xml --> model
+xml -- file
+model --> dao
+model --> reports
+dao --> data
+reports --> data
+export --> docs
+@enduml

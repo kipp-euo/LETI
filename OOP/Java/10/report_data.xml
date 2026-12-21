@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<subscriptions>
+    <subscription address="Невский пр., д. 12, кв. 4" client="Иванов И. И." id="0001" postman="Смирнов А. В." publication="Газета 'СПб ведомости'"/>
+    <subscription address="ул. Пушкина, д. 5, кв. 18" client="Петров П. С." id="0002" postman="Васильева Е. Н." publication="Журнал 'Наука и жизнь'"/>
+    <subscription address="Садовая ул., д. 28, кв. 2" client="Сидорова А. М." id="0003" postman="Смирнов А. В." publication="Газета 'АиФ'"/>
+    <subscription address="пер. Гривцова, д. 3, кв. 11" client="Кузнецов Д. В." id="0004" postman="Николаев К. М." publication="Журнал 'Вокруг света'"/>
+    <subscription address="ул. Марата, д. 45, кв. 9" client="Михайлова О. И." id="0005" postman="Васильева Е. Н." publication="Газета 'Коммерсантъ'"/>
+</subscriptions>

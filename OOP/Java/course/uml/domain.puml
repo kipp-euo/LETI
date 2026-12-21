@@ -1,0 +1,30 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+!pragma layout smetana
+hide circle
+hide empty methods
+class Клиент {
+  номер : int
+  ФИО : String
+  адрес : String
+}
+class Почтальон {
+  номер : int
+  ФИО : String
+  участок : String
+}
+class Издание {
+  номер : int
+  название : String
+  вид : Kind
+}
+class Подписка {
+  номер : int
+  экземпляры : int
+}
+Клиент "1" -- "0..*" Подписка : оформляет
+Издание "1" -- "0..*" Подписка : входит в
+Почтальон "1" -- "0..*" Подписка : обслуживает
+@enduml

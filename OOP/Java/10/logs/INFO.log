@@ -1,0 +1,16 @@
+13:13:29,230  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:46 - Запуск этапа
+13:13:29,230  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:46 - Запуск этапа
+13:13:29,230  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:46 - Запуск этапа
+13:13:29,819  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:50 - Этап завершён
+13:13:29,919  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:50 - Этап завершён
+13:13:33,479  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:50 - Этап завершён
+13:13:33,481  INFO [Поток 1 (загрузка)] LoadThread PipelineThread:run:46 - Запуск этапа
+13:13:33,481  INFO [Поток 2 (редактирование)] EditThread PipelineThread:run:46 - Запуск этапа
+13:13:33,481  INFO [Поток 3 (отчет)] ReportThread PipelineThread:run:46 - Запуск этапа
+13:13:33,486  WARN [Поток 1 (загрузка)] LoadThread PipelineThread:run:56 - Ошибка загрузки
+edu.java.lab10.exception.StageFailedException: Не удалось прочитать файл:
+/home/kipp/Documents/LETI/Programming/OOP/Java/10/missing.xml (No such file or directory)
+	at edu.java.lab10.threads.LoadThread.work(LoadThread.java:34)
+	at edu.java.lab10.threads.PipelineThread.run(PipelineThread.java:49)
+13:13:33,488  WARN [Поток 2 (редактирование)] EditThread PipelineThread:run:53 - Отмена после ошибки другого потока
+13:13:33,488  WARN [Поток 3 (отчет)] ReportThread PipelineThread:run:53 - Отмена после ошибки другого потока

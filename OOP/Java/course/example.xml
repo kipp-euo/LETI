@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<post version="1">
+  <carrier id="6" name="Смирнов А. В." district="Участок 1" />
+  <client id="1" name="Иванов И. И." address="Невский пр., д. 12, кв. 4" />
+  <publication id="9" name="СПб ведомости" kind="Газета" />
+  <subscription id="14" client="1" publication="9" carrier="6" copies="1" />
+  <carrier id="7" name="Васильева Е. Н." district="Участок 2" />
+  <client id="2" name="Петров П. С." address="ул. Пушкина, д. 5, кв. 18" />
+  <publication id="10" name="Наука и жизнь" kind="Журнал" />
+  <subscription id="15" client="2" publication="10" carrier="7" copies="1" />
+  <client id="3" name="Сидорова А. М." address="Садовая ул., д. 28, кв. 2" />
+  <publication id="11" name="АиФ" kind="Газета" />
+  <subscription id="16" client="3" publication="11" carrier="6" copies="1" />
+  <carrier id="8" name="Николаев К. М." district="Участок 3" />
+  <client id="4" name="Кузнецов Д. В." address="пер. Гривцова, д. 3, кв. 11" />
+  <publication id="12" name="Вокруг света" kind="Журнал" />
+  <subscription id="17" client="4" publication="12" carrier="8" copies="1" />
+  <client id="5" name="Михайлова О. И." address="ул. Марата, д. 45, кв. 9" />
+  <publication id="13" name="Коммерсантъ" kind="Газета" />
+  <subscription id="18" client="5" publication="13" carrier="7" copies="1" />
+  <subscription id="19" client="1" publication="10" carrier="6" copies="2" />
+  <subscription id="20" client="3" publication="9" carrier="6" copies="1" />
+</post>

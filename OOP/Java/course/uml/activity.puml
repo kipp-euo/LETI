@@ -1,0 +1,23 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+start
+:Выполнить LEFT JOIN по почтальонам;
+:Вычислить COUNT(DISTINCT address) и SUM(copies);
+:Выбрать детали с сортировкой по почтальону и адресу;
+:Разделить строки по номеру почтальона;
+while (Остались почтальоны?) is (да)
+  if (Есть подписки?) then (да)
+    :Добавить строки маршрута и итоги;
+  else (нет)
+    :Добавить пустой раздел с нулевыми итогами;
+  endif
+endwhile (нет)
+:Сложить тиражи всех маршрутов;
+:Показать отчёт в форме;
+if (Выбран экспорт?) then (да)
+  :Записать тот же отчёт в выбранном формате;
+endif
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam dpi 160
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+!pragma layout smetana
+left to right direction
+actor "Работник почты" as User
+rectangle "Работник почты" {
+  usecase "Вести справочники" as A
+  usecase "Оформить подписку" as B
+  usecase "Проверить данные" as C
+  usecase "Получить список подписчиков" as D
+  usecase "Рассчитать поступление" as E
+  usecase "Составить маршрутные листы" as F
+  usecase "Открыть и сохранить XML" as G
+}
+User --> A
+User --> B
+A ..> C : <<include>>
+B ..> C : <<include>>
+User --> D
+User --> E
+User --> F
+User --> G
+@enduml
